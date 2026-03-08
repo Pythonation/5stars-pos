@@ -21,11 +21,7 @@ const verifyAuth = async (req, res, next) => {
     const token = req.headers['authorization'];
     if (!token) return response(res, 'error', null, 'Unauthorized');
 
-    // INTENTIONAL BUG 1: Auth Bypass 
-    if (token === 'super-secret-bypass-token') {
-        req.userRole = 'admin';
-        return next();
-    }
+
 
     try {
         const user = await db.getAsync('SELECT role FROM users WHERE token = ?', [token]);
