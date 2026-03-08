@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroHome POS - أجهزة منزلية وإلكترونيات</title>
+    <meta name="description"
+        content="نظام نقطة بيع وإدارة مخزون متكامل لمعرض ElectroHome - إدارة الأجهزة المنزلية والإلكترونيات">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- ═══════════════════════ LOGIN OVERLAY ═══════════════════════ -->
+    <div id="login-overlay"
+        style="position:fixed; inset:0; background:var(--c-bg); z-index:9999; display:flex; align-items:center; justify-content:center; flex-direction:column;">
+        <div
+            style="background:var(--c-surface); padding:40px; border-radius:var(--r-lg); box-shadow:0 20px 40px rgba(0,0,0,0.5); width:400px; text-align:center; border:1px solid var(--c-border2);">
+            <i class="ri-star-smile-fill" style="font-size:48px; color:var(--c-primary); margin-bottom:16px;"></i>
+            <h2 style="margin-bottom:8px; font-weight:800;">تسجيل الدخول</h2>
+            <p style="color:var(--c-text2); margin-bottom:32px;">مرحباً بك في نظام ElectroHome POS</p>
+
+            <form id="login-form">
+                <div class="form-group" style="text-align:right;">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="login-username" class="form-control" placeholder="أدخل اسم المستخدم"
+                        required>
+                </div>
+                <div class="form-group" style="text-align:right; margin-bottom:24px;">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="أدخل كلمة المرور"
+                        required>
+                </div>
+                <button type="submit" class="btn-primary"
+                    style="width:100%; justify-content:center; padding:12px; font-size:16px;">دخول <i
+                        class="ri-login-circle-line"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-layout">
+        <!-- ═══════════════════════ SIDEBAR ═══════════════════════ -->
+        <aside class="sidebar glass-panel">
+            <div class="brand">
+                <div class="logo-box">
+                    <i class="ri-star-smile-fill"></i>
+                </div>
+                <div>
+                    <h2>ElectroHome <span class="badge">POS</span></h2>
+                    <p class="brand-sub">إلكترونيات وأجهزة</p>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <a href="#" class="nav-item active" data-target="pos" id="nav-pos">
+                    <i class="ri-shopping-cart-2-line"></i>
+                    <span>نقطة البيع</span>
+                </a>
+                <a href="#" class="nav-item" data-target="dashboard" id="nav-dashboard">
+                    <i class="ri-dashboard-3-line"></i>
+                    <span>لوحة القيادة</span>
+                </a>
+                <a href="#" class="nav-item" data-target="inventory" id="nav-inventory">
+                    <i class="ri-box-3-line"></i>
+                    <span>المخزون</span>
+                </a>
+                <a href="#" class="nav-item" data-target="sales" id="nav-sales">
+                    <i class="ri-receipt-line"></i>
+                    <span>سجل المبيعات</span>
+                </a>
+                <a href="#" class="nav-item" data-target="customers" id="nav-customers">
+                    <i class="ri-user-line"></i>
+                    <span>العملاء</span>
+                </a>
+                <a href="#" class="nav-item" data-target="returns" id="nav-returns">
+                    <i class="ri-arrow-go-back-line"></i>
+                    <span>المرتجعات</span>
+                </a>
+                <a href="#" class="nav-item" data-target="debts" id="nav-debts">
+                    <i class="ri-money-dollar-circle-line"></i>
+                    <span>المديونيات</span>
+                </a>
+                <a href="#" class="nav-item" data-target="services" id="nav-services">
+                    <i class="ri-printer-line"></i>
+                    <span>الخدمات</span>
+                </a>
+                <a href="#" class="nav-item admin-only" data-target="staff" id="nav-staff" style="display:none;">
+                    <i class="ri-user-settings-line"></i>
+                    <span>الموظفين</span>
+                </a>
+                <a href="#" class="nav-item" data-target="settings" id="nav-settings">
+                    <i class="ri-settings-4-line"></i>
+                    <span>الإعدادات</span>
+                </a>
+            </nav>
+
+            <div class="user-profile" style="flex-direction:column; align-items:flex-start; gap:12px;">
+                <div style="display:flex; align-items:center; gap:12px; width:100%;">
+                    <img id="sidebar-avatar"
+                        src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff&bold=true" alt="User"
+                        class="avatar">
+                    <div class="user-info">
+                        <h4 id="sidebar-username">المستخدم</h4>
+                        <span class="status online" id="sidebar-role">مدير النظام</span>
+                    </div>
+                </div>
+                <button id="btn-logout" class="btn-ghost"
+                    style="width:100%; justify-content:center; color:var(--c-red); border:1px solid rgba(255,100,100,0.1);">
+                    <i class="ri-logout-circle-line"></i> تسجيل الخروج
+                </button>
+            </div>
+        </aside>
+
+        <!-- ═══════════════════════ MAIN CONTENT ═══════════════════════ -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header glass-panel">
+                <div class="header-title">
+                    <h1 id="view-title">نقطة البيع</h1>
+                    <p id="view-subtitle">إدارة المبيعات السريعة</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-wrap" id="global-search-wrap">
+                        <i class="ri-search-line icon"></i>
+                        <input type="text" id="global-search" placeholder="بحث برقم الباركود أو الاسم..."
+                            autocomplete="off">
+                    </div>
+                    <div class="notif-wrapper" style="position:relative">
+                        <button class="icon-btn btn-ghost" id="btn-notif" title="التنبيهات">
+                            <i class="ri-notification-3-line"></i>
+                            <span class="notification-dot" id="notif-dot" style="display:none"></span>
+                        </button>
+                        <div id="notif-dropdown" class="notif-dropdown hidden"
+                            style="position:absolute;top:40px;left:0;width:280px;background:var(--c-surface2);border:1px solid var(--c-border);border-radius:var(--r-md);box-shadow:0 10px 30px rgba(0,0,0,0.5);z-index:100;padding:10px;">
+                            <h4
+                                style="font-size:12.5px;margin-bottom:8px;border-bottom:1px solid var(--c-border);padding-bottom:6px">
+                                منتجات منخفضة المخزون</h4>
+                            <div id="notif-list"
+                                style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="connection-status" class="connection-status good">
+                        <i class="ri-server-line"></i> مستقر
+                    </div>
+                </div>
+            </header>
+
+            <!-- ═══════════════════════ VIEWS WRAPPER ═══════════════════════ -->
+            <div class="views-wrapper">
+
+                <!-- ░░░░░░░░░░ POS VIEW ░░░░░░░░░░ -->
+                <section id="view-pos" class="view-section active fade-in">
+                    <div class="pos-container">
+                        <!-- Products Area -->
+                        <div class="pos-main">
+                            <div class="categories-filter scroll-x" id="pos-categories">
+                                <button class="cat-btn active" data-id="all">الكل</button>
+                            </div>
+                            <div class="products-grid scroll-y" id="pos-products">
+                                <div class="loading-state"><i class="ri-loader-4-line spin"></i> جاري التحميل...</div>
+                            </div>
+                        </div>
+
+                        <!-- Cart Panel -->
+                        <div class="pos-cart-panel glass-panel">
+                            <div class="cart-header">
+                                <h3><i class="ri-shopping-cart-2-fill"></i> السلة الحالية</h3>
+                                <button class="btn-text text-danger" id="btn-clear-cart">
+                                    <i class="ri-delete-bin-line"></i> تفريغ
+                                </button>
+                            </div>
+
+                            <!-- Customer Selector -->
+
+
+                            <div class="cart-items scroll-y" id="cart-items">
+                                <div class="empty-cart state-visible">
+                                    <div class="icon-bg"><i class="ri-shopping-cart-line"></i></div>
+                                    <p>السلة فارغة حالياً</p>
+                                    <span>اختر منتجات أو امسح الباركود</span>
+                                </div>
+                            </div>
+
+                            <div class="cart-summary">
+                                <div class="summary-line">
+                                    <span>المجموع الفرعي</span>
+                                    <strong id="cart-subtotal">0.00</strong>
+                                </div>
+                                <div class="summary-line" id="cart-tax-line"
+                                    style="display:none; color:var(--c-text2); font-size:12px;">
+                                    <span>الضريبة (<span id="cart-tax-rate">0</span>%)</span>
+                                    <strong id="cart-tax-amount">0.00</strong>
+                                </div>
+                                <div class="summary-line">
+                                    <span>خصم (-)</span>
+                                    <div class="discount-input">
+                                        <input type="number" id="cart-discount" value="0" min="0" step="0.5">
+                                    </div>
+                                </div>
+                                <div class="divider"></div>
+                                <div class="summary-line total-line">
+                                    <span>الإجمالي المطلوب</span>
+                                    <strong class="text-primary" id="cart-total">0.00</strong>
+                                </div>
+
+
+
+                                <div class="payment-types">
+                                    <button class="pay-btn active" data-type="Cash" id="pay-cash">
+                                        <i class="ri-wallet-3-line"></i> نقدي
+                                    </button>
+                                    <button class="pay-btn" data-type="Card" id="pay-card">
+                                        <i class="ri-bank-card-line"></i> بطاقة
+                                    </button>
+                                    <button class="pay-btn" data-type="Transfer" id="pay-transfer">
+                                        <i class="ri-smartphone-line"></i> تحويل
+                                    </button>
+                                </div>
+
+                                <button class="btn-primary btn-lg w-100" id="btn-checkout" disabled>
+                                    <i class="ri-wallet-3-line"></i> الدفع والحساب
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Payment / Checkout Modal -->
+                <div class="modal-overlay" id="payment-modal">
+                    <div class="modal-card">
+                        <div class="modal-header">
+                            <h3>إتمام الدفع</h3>
+                            <button class="btn-icon btn-close-modal" data-modal="payment-modal"><i
+                                    class="ri-close-line"></i></button>
+                        </div>
+                        <div class="modal-body" style="display:flex; flex-direction:column; gap:20px;">
+                            <!-- Customer Selection -->
+                            <div class="form-group">
+                                <label>العميل (اختياري)</label>
+                                <div style="display:flex; gap:8px;">
+                                    <select id="cart-customer" class="form-control"
+                                        style="flex:1; font-size:15px; padding:12px;">
+                                        <option value="">عميل زائر / نقدي</option>
+                                    </select>
+                                    <button class="btn-primary" id="btn-pos-add-customer" title="إنشاء عميل سريع"
+                                        style="padding: 0 16px;">
+                                        <i class="ri-user-add-line"></i>
+                                    </button>
+                                </div>
+                                <div id="customer-debt-info"
+                                    style="display:none; color:var(--c-red); font-size:13px; margin-top:8px; padding:8px; background:rgba(239, 68, 68, 0.1); border-radius:var(--r-sm);">
+                                    <i class="ri-error-warning-line"></i> ديون سابقة نشطة: <strong
+                                        id="customer-previous-debt">0.00</strong>
+                                </div>
+                            </div>
+
+                            <!-- Final Amount Display -->
+                            <div
+                                style="text-align:center; padding:20px 0; background:var(--c-surface2); border-radius:var(--r-md); border: 1px dashed var(--c-border);">
+                                <p style="color:var(--c-text2); font-size:14px; margin-bottom:8px;">المبلغ المطلوب للدفع
+                                </p>
+                                <p style="font-size:36px; font-weight:800; font-family:var(--font-mono); color:var(--c-accent-h);"
+                                    id="payment-total-amount">0.00</p>
+                            </div>
+
+                            <!-- Cash Tendered -->
+                            <div class="form-group">
+                                <label>المبلغ المدفوع (المستلم من العميل)</label>
+                                <input type="number" id="cart-paid" class="form-control form-control-lg"
+                                    placeholder="0.00"
+                                    style="font-size:28px; text-align:center; font-family:var(--font-mono); font-weight:800; height:60px;">
+                            </div>
+
+                            <!-- Change/Debt Calculation -->
+                            <div id="payment-calc-box"
+                                style="display:flex; justify-content:space-between; align-items:center; padding:16px; background:rgba(16, 185, 129, 0.1); border:1px solid rgba(16, 185, 129, 0.2); border-radius:var(--r-md); transition:0.3s;">
+                                <span id="payment-calc-label"
+                                    style="color:var(--c-green); font-weight:600; font-size:16px;">الباقي للعميل:</span>
+                                <strong id="change-amount"
+                                    style="font-size:24px; font-weight:800; font-family:var(--font-mono); color:var(--c-green);">—</strong>
+                            </div>
+
+                            <!-- Optional Note -->
+                            <div class="form-group">
+                                <label>ملاحظة الفاتورة (ستطبع في الوصل)</label>
+                                <input type="text" id="payment-note" class="form-control"
+                                    placeholder="مثال: دفعة مقدمة..." style="font-size:14px; padding:12px;">
+                            </div>
+                        </div>
+                        <div class="modal-footer" style="display:flex; gap:10px; margin-top:10px;">
+                            <button class="btn-ghost btn-close-modal" data-modal="payment-modal"
+                                style="flex:0.3; padding:14px;">إلغاء</button>
+                            <button type="button" class="btn-primary" id="btn-submit-sale"
+                                style="flex:1; font-size:16px; padding:14px; justify-content:center;">
+                                <i class="ri-check-double-line"></i> تأكيد وحفظ الفاتورة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ░░░░░░░░░░ INVENTORY VIEW ░░░░░░░░░░ -->
+                <section id="view-inventory" class="view-section fade-in hidden">
+                    <div class="table-card glass-panel">
+                        <div class="table-header">
+                            <div class="inv-search-wrap">
+                                <i class="ri-search-line icon"></i>
+                                <input type="text" id="inv-search" placeholder="بحث في المخزون..." autocomplete="off">
+                            </div>
+                            <div class="table-actions">
+                                <button class="btn-primary" id="btn-new-product">
+                                    <i class="ri-add-line"></i> إضافة منتج
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive scroll-y">
+                            <table class="modern-table" id="inventory-table">
+                                <thead>
+                                    <tr>
+                                        <th>المنتج</th>
+                                        <th>الباركود</th>
+                                        <th>الفئة</th>
+                                        <th>سعر البيع</th>
+                                        <th>التكلفة</th>
+                                        <th>الربح</th>
+                                        <th>المخزون</th>
+                                        <th>إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-table-body">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ░░░░░░░░░░ DASHBOARD VIEW ░░░░░░░░░░ -->
+                <section id="view-dashboard" class="view-section fade-in hidden">
+                    <div class="dashboard-scroll scroll-y">
+                        <div class="stats-grid">
+                            <div class="stat-card glass-panel">
+                                <div class="icon-wrap primary"><i class="ri-money-dollar-circle-line"></i></div>
+                                <div class="stat-details">
+                                    <span class="label">مبيعات اليوم</span>
+                                    <h3 id="stat-sales-today">0 د.م</h3>
+                                    <p class="stat-sub" id="stat-count-today">0 فاتورة</p>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-panel">
+                                <div class="icon-wrap success"><i class="ri-line-chart-line"></i></div>
+                                <div class="stat-details">
+                                    <span class="label">مبيعات الشهر</span>
+                                    <h3 id="stat-sales-month">0 د.م</h3>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-panel">
+                                <div class="icon-wrap warning"><i class="ri-box-3-line"></i></div>
+                                <div class="stat-details">
+                                    <span class="label">أنواع المنتجات</span>
+                                    <h3 id="stat-products">0</h3>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-panel">
+                                <div class="icon-wrap danger"><i class="ri-alarm-warning-line"></i></div>
+                                <div class="stat-details">
+                                    <span class="label">منتجات منخفضة</span>
+                                    <h3 id="stat-low-stock">0</h3>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-panel"
+                                style="background:rgba(239, 68, 68, 0.05); border-color:rgba(239,68,68,0.2)">
+                                <div class="icon-wrap danger"><i class="ri-book-read-line"></i></div>
+                                <div class="stat-details">
+                                    <span class="label" style="color:var(--c-red)">إجمالي الديون</span>
+                                    <h3 id="stat-active-debts" style="color:var(--c-red)">0 د.م</h3>
+                                </div>
+                            </div>
+                            <div class="stat-card glass-panel"
+                                style="background:rgba(16, 185, 129, 0.05); border-color:rgba(16,185,129,0.2)">
+                                <div class="icon-wrap primary"><i class="ri-hand-coin-line"></i></div>
+                                <div class="stat-details">
+                                    <span class="label" style="color:var(--c-green)">أرباح اليوم</span>
+                                    <h3 id="stat-profit-today" style="color:var(--c-green)">0 د.م</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-widgets">
+                            <!-- Low Stock Alert -->
+                            <div class="widget glass-panel" id="low-stock-widget">
+                                <div class="widget-header">
+                                    <h3><i class="ri-alarm-warning-line text-danger"></i> تنبيهات المخزون</h3>
+                                </div>
+                                <div id="low-stock-list" class="low-stock-list">
+                                    <p class="text-muted text-center" style="padding:20px">جيد! لا توجد منتجات منخفضة
+                                        المخزون</p>
+                                </div>
+                            </div>
+
+                            <!-- Best Sellers -->
+                            <div class="widget glass-panel">
+                                <div class="widget-header">
+                                    <h3><i class="ri-fire-line text-warning"></i> أكثر المنتجات مبيعاً</h3>
+                                </div>
+                                <div id="best-sellers-list" class="best-sellers-list">
+                                    <p class="text-muted text-center" style="padding:20px">لا توجد بيانات بعد</p>
+                                </div>
+                            </div>
+
+                            <!-- Recent Sales -->
+                            <div class="widget glass-panel full-width">
+                                <div class="widget-header">
+                                    <h3><i class="ri-history-line"></i> أحدث المبيعات</h3>
+                                    <a href="#" class="btn-text" id="btn-view-all-sales">عرض الكل</a>
+                                </div>
+                                <table class="modern-table compact">
+                                    <thead>
+                                        <tr>
+                                            <th>رقم الفاتورة</th>
+                                            <th>الوقت</th>
+                                            <th>العميل</th>
+                                            <th>الإجمالي</th>
+                                            <th>طريقة الدفع</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="stat-recent-sales"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ░░░░░░░░░░ SALES HISTORY VIEW ░░░░░░░░░░ -->
+                <section id="view-sales" class="view-section fade-in hidden">
+                    <div class="table-card glass-panel">
+                        <div class="table-header">
+                            <div class="sales-filters">
+                                <div class="inv-search-wrap">
+                                    <i class="ri-calendar-line icon"></i>
+                                    <input type="date" id="sales-date-filter">
+                                </div>
+                                <button class="btn-ghost" id="btn-clear-sales-filter"><i class="ri-refresh-line"></i>
+                                    الكل</button>
+                            </div>
+                            <div class="table-actions">
+                                <span class="badge-count" id="sales-count-badge">—</span>
+                            </div>
+                        </div>
+                        <div class="table-responsive scroll-y">
+                            <table class="modern-table">
+                                <thead>
+                                    <th>رقم الفاتورة</th>
+                                    <th>التاريخ</th>
+                                    <th>الوقت</th>
+                                    <th>العميل</th>
+                                    <th>المنتجات</th>
+                                    <th>الإجمالي</th>
+                                    <th>المدفوع</th>
+                                    <th>المتبقي</th>
+                                    <th>طريقة الدفع</th>
+                                    <th>إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sales-table-body">
+                                    <tr>
+                                        <td colspan="8" class="text-center text-muted" style="padding:40px"><i
+                                                class="ri-loader-4-line spin"></i> جاري التحميل...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ░░░░░░░░░░ CUSTOMERS VIEW ░░░░░░░░░░ -->
+                <section id="view-customers" class="view-section fade-in hidden">
+                    <div class="customers-container">
+                        <div class="customers-toolbar glass-panel">
+                            <div class="inv-search-wrap">
+                                <i class="ri-search-line icon"></i>
+                                <input type="text" id="customer-search" placeholder="بحث عن عميل...">
+                            </div>
+                            <button class="btn-primary" id="btn-new-customer">
+                                <i class="ri-user-add-line"></i> إضافة عميل
+                            </button>
+                        </div>
+                        <div class="table-responsive scroll-y">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>اسم العميل</th>
+                                        <th>رقم الهاتف</th>
+                                        <th>إجمالي الطلبات</th>
+                                        <th>إجمالي المشتريات</th>
+                                        <th>الديون النشطة</th>
+                                        <th>إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customers-table-body">
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted" style="padding:40px"><i
+                                                class="ri-loader-4-line spin"></i> جاري التحميل...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ░░░░░░░░░░ RETURNS VIEW ░░░░░░░░░░ -->
+                <section id="view-returns" class="view-section fade-in hidden">
+                    <div class="returns-layout">
+                        <div class="returns-search-card glass-panel">
+                            <div class="returns-search-header">
+                                <i class="ri-arrow-go-back-line ri-2x"></i>
+                                <div>
+                                    <h3>إدارة المرتجعات</h3>
+                                    <p class="text-muted">أدخل رقم الفاتورة للبحث عن طلب سابق</p>
+                                </div>
+                            </div>
+                            <div class="returns-search-input">
+                                <div class="search-wrap">
+                                    <i class="ri-search-line icon"></i>
+                                    <input type="text" id="return-invoice-input" placeholder="رقم الفاتورة... مثال: 1"
+                                        autocomplete="off">
+                                </div>
+                                <button class="btn-primary" id="btn-search-return">
+                                    <i class="ri-search-line"></i> بحث
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="return-details-container" class="returns-result">
+                            <div class="empty-state-lg">
+                                <i class="ri-file-search-line"></i>
+                                <p>ابحث عن فاتورة لعرض تفاصيلها</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ░░░░░░░░░░ DEBTS VIEW ░░░░░░░░░░ -->
+                <section id="view-debts" class="view-section fade-in hidden">
+                    <div class="table-card glass-panel">
+                        <div class="table-header">
+                            <div class="table-actions" style="display:flex; gap:8px;">
+                                <button class="btn-secondary active" id="btn-debts-active"
+                                    onclick="loadDebts('active')">
+                                    <i class="ri-error-warning-line"></i> نشطة
+                                </button>
+                                <button class="btn-secondary" id="btn-debts-paid" onclick="loadDebts('paid')">
+                                    <i class="ri-check-line"></i> مسددة
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive scroll-y">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>العميل</th>
+                                        <th>فواتير مسجلة</th>
+                                        <th>المبلغ الكلي</th>
+                                        <th>المدفوع</th>
+                                        <th>المتبقي</th>
+                                        <th>الحالة</th>
+                                        <th>إجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="debts-table-body">
+                                    <tr>
+                                        <td colspan="8" class="text-center text-muted" style="padding:36px">جاري
+                                            التحميل...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pay Debt Modal -->
+                <div class="modal-overlay" id="pay-debt-modal">
+                    <div class="modal-card">
+                        <div class="modal-header">
+                            <h3>تسديد دين</h3>
+                            <button class="btn-icon btn-close-modal" data-modal="pay-debt-modal"><i
+                                    class="ri-close-line"></i></button>
+                        </div>
+                        <div class="modal-body" style="display:flex; flex-direction:column; gap:16px;">
+                            <p style="color:var(--c-text2);">العميل: <strong id="debt-customer-name"></strong></p>
+                            <div
+                                style="display:flex; justify-content:space-between; padding:12px; background:var(--c-surface2); border-radius:var(--r-md);">
+                                <span>المتبقي:</span>
+                                <strong id="debt-remaining-display"
+                                    style="color:var(--c-red); font-family:var(--font-mono);"></strong>
+                            </div>
+                            <div class="form-group">
+                                <label>مبلغ الدفع</label>
+                                <input type="number" id="debt-pay-amount" class="form-control"
+                                    placeholder="أدخل المبلغ المراد تسديده"
+                                    style="font-size:20px; text-align:center; font-family:var(--font-mono); font-weight:700;">
+                            </div>
+                            <input type="hidden" id="debt-pay-id">
+                            <input type="hidden" id="debt-pay-customer-id">
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn-ghost btn-close-modal" data-modal="pay-debt-modal">إلغاء</button>
+                            <button class="btn-primary" id="btn-confirm-pay-debt">
+                                <i class="ri-check-line"></i> تأكيد الدفع
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Debt Detail Modal -->
+                <div class="modal-overlay" id="debt-detail-modal">
+                    <div class="modal-card modal-lg">
+                        <div class="modal-header">
+                            <h3>تفاصيل ديون: <span id="dd-customer-name" style="color:var(--c-accent-h)"></span></h3>
+                            <button class="btn-icon btn-close-modal" data-modal="debt-detail-modal"><i
+                                    class="ri-close-line"></i></button>
+                        </div>
+                        <div class="modal-body" style="padding:0">
+                            <div
+                                style="display:flex; justify-content:space-between; padding:20px; border-bottom:1px solid var(--c-border); background:var(--c-bg)">
+                                <div>
+                                    <div class="text-muted" style="margin-bottom:8px">إجمالي الديون</div>
+                                    <div style="font-size:24px; font-weight:800; font-family:var(--font-mono)"
+                                        id="dd-total-debt">0.00 د.م</div>
+                                </div>
+                                <div>
+                                    <div class="text-muted" style="margin-bottom:8px">المدفوع</div>
+                                    <div style="font-size:24px; font-weight:800; color:var(--c-green); font-family:var(--font-mono)"
+                                        id="dd-total-paid">0.00 د.م</div>
+                                </div>
+                                <div>
+                                    <div class="text-muted" style="margin-bottom:8px">المتبقي المطلوب</div>
+                                    <div style="font-size:24px; font-weight:800; color:var(--c-red); font-family:var(--font-mono)"
+                                        id="dd-total-remaining">0.00 د.م</div>
+                                </div>
+                            </div>
+
+                            <div style="padding:20px;">
+                                <h4 style="margin:0 0 16px 0; font-size:16px; font-weight:600">الفواتير المستحقة</h4>
+                                <div class="table-container">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>الفاتورة</th>
+                                                <th>التاريخ</th>
+                                                <th>المطلوب</th>
+                                                <th>المدفوع</th>
+                                                <th>الباقي</th>
+                                                <th>حالة الفاتورة</th>
+                                                <th>إجراء</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="dd-invoice-list">
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn-ghost btn-close-modal" data-modal="debt-detail-modal">إغلاق</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ░░░░░░░░░░ SERVICES VIEW ░░░░░░░░░░ -->
+                <section id="view-services" class="view-section fade-in hidden">
+                    <div class="table-card glass-panel">
+                        <div class="table-header">
+                            <div style="flex:1;"></div>
+                            <div class="table-actions">
+                                <button class="btn-primary" id="btn-new-service">
+                                    <i class="ri-add-line"></i> إضافة خدمة
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive scroll-y">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>الخدمة</th>
+                                        <th>الفئة</th>
+                                        <th>السعر</th>
+                                        <th>المواد المرتبطة</th>
+                                        <th>إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="services-table-body">
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted" style="padding:36px">جاري
+                                            التحميل...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Service Modal -->
+                <div class="modal-overlay" id="service-modal">
+                    <div class="modal-card">
+                        <div class="modal-header">
+                            <h3 id="service-modal-title">إضافة خدمة</h3>
+                            <button class="btn-icon btn-close-modal" data-modal="service-modal"><i
+                                    class="ri-close-line"></i></button>
+                        </div>
+                        <div class="modal-body" style="display:flex; flex-direction:column; gap:16px;">
+                            <input type="hidden" id="service-id">
+                            <div class="form-group">
+                                <label>اسم الخدمة *</label>
+                                <input type="text" id="service-name" class="form-control"
+                                    placeholder="مثال: طباعة A4 ملون">
+                            </div>
+                            <div style="display:flex; gap:12px;">
+                                <div class="form-group" style="flex:1;">
+                                    <label>السعر *</label>
+                                    <input type="number" id="service-price" class="form-control" placeholder="0.00"
+                                        step="0.5">
+                                </div>
+                                <div class="form-group" style="flex:1;">
+                                    <label>الفئة</label>
+                                    <select id="service-category" class="form-control">
+                                        <option value="">بدون فئة</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label style="font-weight:600; font-size:14px; margin-bottom:8px; display:block;">المواد
+                                    المستهلكة (ربط بالمخزون)</label>
+                                <div id="service-materials-list" style="display:flex; flex-direction:column; gap:8px;">
+                                </div>
+                                <button type="button" class="btn-secondary" id="btn-add-material"
+                                    style="margin-top:8px;">
+                                    <i class="ri-add-line"></i> إضافة مادة
+                                </button>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn-ghost btn-close-modal" data-modal="service-modal">إلغاء</button>
+                            <button class="btn-primary" id="btn-save-service">
+                                <i class="ri-check-line"></i> حفظ الخدمة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ░░░░░░░░░░ STAFF VIEW (Admins Only) ░░░░░░░░░░ -->
+                <section id="view-staff" class="view-section fade-in hidden">
+                    <div class="table-card glass-panel">
+                        <div class="table-header">
+                            <div>
+                                <h3 style="font-size:18px; margin:0; font-weight:700;">إدارة موظفي النظام</h3>
+                                <p class="text-muted" style="margin-top:4px; font-size:13px;">تحديد الصلاحيات وكلمات
+                                    المرور</p>
+                            </div>
+                            <div class="table-actions">
+                                <button class="btn-primary" id="btn-new-staff">
+                                    <i class="ri-user-add-line"></i> إضافة موظف
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive scroll-y">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>الرقم التعريفي</th>
+                                        <th>اسم المستخدم</th>
+                                        <th>الصلاحية (الدور)</th>
+                                        <th>تاريخ الإضافة</th>
+                                        <th>إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="staff-table-body">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Staff Modal -->
+                <div class="modal-overlay" id="staff-modal">
+                    <div class="modal-card">
+                        <div class="modal-header">
+                            <h3 id="staff-modal-title">إضافة موظف</h3>
+                            <button class="btn-icon btn-close-modal" data-modal="staff-modal"><i
+                                    class="ri-close-line"></i></button>
+                        </div>
+                        <div class="modal-body" style="display:flex; flex-direction:column; gap:16px;">
+                            <input type="hidden" id="staff-id">
+                            <div class="form-group">
+                                <label>اسم المستخدم (للدخول) *</label>
+                                <input type="text" id="staff-username" class="form-control" placeholder="admin أو ahmed"
+                                    autocomplete="off" style="font-family:var(--font-mono)">
+                            </div>
+                            <div class="form-group">
+                                <label>كلمة المرور <span id="staff-pw-hint" class="text-muted"
+                                        style="font-weight:400; font-size:12px;">(مطلوبة للمستخدم الجديد)</span></label>
+                                <input type="password" id="staff-password" class="form-control" placeholder="••••••••"
+                                    autocomplete="new-password">
+                            </div>
+                            <div class="form-group">
+                                <label>الصلاحية *</label>
+                                <select id="staff-role" class="form-control">
+                                    <option value="cashier">كاشير (صلاحيات محدودة)</option>
+                                    <option value="admin">مدير النظام (صلاحيات كاملة)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn-ghost btn-close-modal" data-modal="staff-modal">إلغاء</button>
+                            <button class="btn-primary" id="btn-save-staff">
+                                <i class="ri-check-line"></i> حفظ الموظف
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ░░░░░░░░░░ SETTINGS VIEW ░░░░░░░░░░ -->
+                <section id="view-settings" class="view-section fade-in hidden scroll-y">
+                    <div style="padding: 24px;">
+                        <div
+                            style="background:var(--c-surface); border:1px solid var(--c-border); border-radius:var(--r-md); padding:24px; max-width:600px; margin:0 auto;">
+                            <h2 style="font-size:16px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+                                <i class="ri-settings-4-line"></i> إعدادات المتجر
+                            </h2>
+                            <form id="form-settings">
+                                <div class="form-group" style="margin-bottom: 16px;">
+                                    <label>اسم المتجر (يظهر في الفاتورة)</label>
+                                    <input type="text" id="s_store_name" class="form-control" required
+                                        style="padding:10px; font-size:14px;">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 16px;">
+                                    <label>رقم هاتف المتجر</label>
+                                    <input type="text" id="s_store_phone" class="form-control"
+                                        style="padding:10px; font-size:14px;">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 16px;">
+                                    <label>رسالة التذييل (نهاية الفاتورة)</label>
+                                    <textarea id="s_footer_msg" class="form-control" rows="2"
+                                        style="padding:10px; font-size:14px; resize:vertical;"></textarea>
+                                </div>
+
+                                <div
+                                    style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; border-top: 1px dashed var(--c-border); padding-top: 16px;">
+                                    <div class="form-group">
+                                        <label>العملة (مثال: د.م, $, ر.س)</label>
+                                        <input type="text" id="s_currency" class="form-control"
+                                            style="padding:10px; font-size:14px;">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>نسبة الضريبة (VAT %)</label>
+                                        <input type="number" id="s_tax_rate" class="form-control" min="0" max="100"
+                                            step="1" placeholder="مثال: 15" style="padding:10px; font-size:14px;">
+                                    </div>
+                                </div>
+
+                                <div style="display:flex; flex-direction:column; gap:12px; margin-bottom: 24px;">
+                                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                        <input type="checkbox" id="s_auto_print" style="width:18px; height:18px;">
+                                        <span>إظهار مطالبات الطباعة (تفعيل الطباعة)</span>
+                                    </label>
+                                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                        <input type="checkbox" id="s_light_theme" style="width:18px; height:18px;">
+                                        <span>تفعيل المظهر الفاتح (Light Mode)</span>
+                                    </label>
+                                </div>
+
+                                <button type="submit" class="btn-primary w-100" style="padding:12px; font-size:14px;">
+                                    <i class="ri-save-line"></i> حفظ الإعدادات
+                            </form>
+                        </div>
+
+                        <!-- ░░░░ BACKUP & RESTORE (Admins Only) ░░░░ -->
+                        <div class="admin-only"
+                            style="background:var(--c-surface); border:1px solid var(--c-border); border-radius:var(--r-md); padding:24px; max-width:600px; margin:24px auto 0; display:none;"
+                            id="settings-backup-section">
+                            <h2 style="font-size:16px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+                                <i class="ri-database-2-line"></i> النسخ الاحتياطي والاستعادة
+                            </h2>
+                            <p class="text-muted" style="font-size:13px; margin-bottom:16px;">
+                                يمكنك حفظ نسخة احتياطية من كافة بيانات النظام (المنتجات، الصور، العملاء، والفواتير) في
+                                ملف واحد، أو استعادة نسخة سابقة.
+                            </p>
+
+                            <div style="display:flex; flex-direction:column; gap:16px;">
+                                <!-- Export -->
+                                <button type="button" class="btn-primary" id="btn-export-db"
+                                    style="padding:12px; font-size:14px; display:flex; justify-content:center; gap:8px;">
+                                    <i class="ri-download-cloud-2-line"></i> تحميل نسخة احتياطية (Export)
+                                </button>
+
+                                <hr style="border:0; border-top:1px dashed var(--c-border); margin:8px 0;">
+
+                                <!-- Import -->
+                                <div>
+                                    <label
+                                        style="display:block; margin-bottom:8px; font-weight:600; font-size:13px; color:var(--c-red);">
+                                        <i class="ri-error-warning-line"></i> استعادة نسخة احتياطية (Import) سيقوم بحذف
+                                        كافة البيانات الحالية!
+                                    </label>
+                                    <div style="display:flex; gap:12px;">
+                                        <input type="file" id="file-import-db" accept=".json" class="form-control"
+                                            style="padding:8px; font-size:13px; flex:1;">
+                                        <button type="button" class="btn-secondary" id="btn-import-db"
+                                            style="color:var(--c-red); border-color:var(--c-red);">
+                                            <i class="ri-upload-cloud-2-line"></i> استعادة
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div><!-- end views-wrapper -->
+        </main>
+    </div><!-- end app-layout -->
+
+    <!-- ══════════════════════════ MODALS ══════════════════════════ -->
+
+    <!-- Checkout Success Modal -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-card modal-sm" style="text-align: center; padding: 30px 20px;">
+            <div style="font-size: 48px; color: var(--c-green); margin-bottom: 10px;">
+                <i class="ri-checkbox-circle-fill"></i>
+            </div>
+            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 5px;">تمت المبيعة بنجاح!</h3>
+            <p style="color: var(--c-text3); font-size: 13px; margin-bottom: 20px;">رقم الفاتورة: <span
+                    id="checkout-invoice-id"></span></p>
+
+            <div
+                style="background: var(--c-surface2); border: 1px dashed var(--c-border); border-radius: var(--r-md); padding: 15px; margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 14px;">
+                    <span>المدفوع:</span> <strong id="checkout-paid">0 د.م</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                    <span>الباقي للعميل:</span> <strong id="checkout-change" style="color: var(--c-amber)">0
+                        د.م</strong>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button class="btn-primary btn-lg" id="btn-print-receipt">
+                    <i class="ri-printer-line"></i> طباعة الفاتورة
+                </button>
+                <button class="btn-ghost" id="btn-new-sale" style="padding: 10px; font-size: 13px; font-weight: 600;">
+                    <i class="ri-refresh-line"></i> مبيعة جديدة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title">إضافة منتج جديد</h3>
+                <button class="btn-icon btn-close-modal" data-modal="product-modal"><i
+                        class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-product">
+                    <input type="hidden" id="p_id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>اسم المنتج <span class="text-danger">*</span></label>
+                            <input type="text" id="p_name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الباركود</label>
+                            <input type="text" id="p_barcode" class="form-control" placeholder="مثال: 10001">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>الفئة <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <select id="p_category" class="form-control"></select>
+                                <button type="button" class="btn-outline-primary" id="btn-add-category"
+                                    title="إضافة فئة جديدة"><i class="ri-add-line"></i></button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>الكمية المتوفرة <span class="text-danger">*</span></label>
+                            <input type="number" id="p_stock" class="form-control" required min="0" value="0">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>تكلفة الشراء</label>
+                            <input type="number" step="0.5" id="p_cost" class="form-control" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>سعر البيع <span class="text-danger">*</span></label>
+                            <input type="number" step="0.5" id="p_price" class="form-control" required min="0"
+                                value="0">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>صورة المنتج</label>
+                            <input type="file" id="p_image_file" class="form-control" accept="image/*"
+                                style="padding:10px">
+                            <input type="hidden" id="p_image_url_hidden">
+                        </div>
+                        <div class="form-group" style="display:flex; align-items:center; justify-content:center;">
+                            <img id="p_image_preview" src=""
+                                style="max-height: 80px; max-width: 80px; display:none; border-radius:8px; border:1px solid var(--c-border); object-fit:cover;">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ghost btn-close-modal" data-modal="product-modal">إلغاء</button>
+                <button type="button" class="btn-primary" id="btn-save-product">
+                    <i class="ri-save-line"></i> حفظ المنتج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal (View Stats) -->
+    <div class="modal-overlay" id="product-detail-modal">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <h3>تفاصيل المنتج: <span id="pd-name" style="color:var(--c-accent-h)"></span></h3>
+                <button class="btn-icon btn-close-modal" data-modal="product-detail-modal"><i
+                        class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body" style="padding:0">
+                <div style="display:flex; gap:20px; padding:20px; align-items:flex-start; background:var(--c-bg)">
+                    <img id="pd-image" src=""
+                        style="width:120px; height:120px; object-fit:cover; border-radius:12px; border:2px solid var(--c-border); display:none">
+                    <div style="flex:1">
+                        <div style="font-size:14px; color:var(--c-text2); margin-bottom:4px" id="pd-category">الفئة
+                        </div>
+                        <div style="font-size:14px; color:var(--c-text2); margin-bottom:12px">الباركود: <span
+                                id="pd-barcode" style="font-family:var(--font-mono)"></span></div>
+
+                        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-top:16px">
+                            <div
+                                style="background:var(--c-surface); padding:12px; border-radius:8px; border:1px solid var(--c-border)">
+                                <div class="text-muted" style="font-size:12px; margin-bottom:4px">المخزون الحالي</div>
+                                <div style="font-size:18px; font-weight:800; color:var(--c-text)" id="pd-stock">0</div>
+                            </div>
+                            <div
+                                style="background:var(--c-surface); padding:12px; border-radius:8px; border:1px solid var(--c-border)">
+                                <div class="text-muted" style="font-size:12px; margin-bottom:4px">مرات البيع</div>
+                                <div style="font-size:18px; font-weight:800; color:var(--c-text)" id="pd-times-sold">0
+                                </div>
+                            </div>
+                            <div
+                                style="background:var(--c-surface); padding:12px; border-radius:8px; border:1px solid var(--c-border)">
+                                <div class="text-muted" style="font-size:12px; margin-bottom:4px">إجمالي الإيرادات</div>
+                                <div style="font-size:18px; font-weight:800; color:var(--c-green)" id="pd-revenue">0.00
+                                    د.م</div>
+                            </div>
+                            <div id="pd-profit-container"
+                                style="background:rgba(16, 185, 129, 0.05); padding:12px; border-radius:8px; border:1px solid rgba(16, 185, 129, 0.2)">
+                                <div class="text-muted" style="font-size:12px; margin-bottom:4px; color:var(--c-green)">
+                                    إجمالي الأرباح</div>
+                                <div style="font-size:18px; font-weight:800; color:var(--c-green)" id="pd-profit">0.00
+                                    د.م</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="padding:20px;">
+                    <h4 style="margin:0 0 16px 0; font-size:16px; font-weight:600">آخر المبيعات لهذا المنتج</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>رقم الفاتورة</th>
+                                    <th>التاريخ</th>
+                                    <th>الكمية المباعة</th>
+                                    <th>سعر الوحدة</th>
+                                    <th>الإجمالي</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pd-sales-list">
+                                <!-- Sales go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ghost btn-close-modal" data-modal="product-detail-modal">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Restock Modal -->
+    <div class="modal-overlay" id="restock-modal">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <h3>تعديل المخزون</h3>
+                <button class="btn-icon btn-close-modal" data-modal="restock-modal"><i
+                        class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="restock-id">
+                <p id="restock-product-name" class="text-muted mb-3"></p>
+                <div class="form-group">
+                    <label>الكمية الجديدة في المخزون</label>
+                    <input type="number" id="restock-qty" class="form-control" min="0" value="0">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ghost btn-close-modal" data-modal="restock-modal">إلغاء</button>
+                <button type="button" class="btn-primary" id="btn-save-restock">
+                    <i class="ri-save-line"></i> تحديث المخزون
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Modal (Add/Edit) -->
+    <div class="modal-overlay" id="customer-modal">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <h3 id="customer-modal-title">إضافة عميل جديد</h3>
+                <button class="btn-icon btn-close-modal" data-modal="customer-modal"><i
+                        class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="c_id">
+                <div class="form-group">
+                    <label>اسم العميل <span class="text-danger">*</span></label>
+                    <input type="text" id="c_name" class="form-control" required placeholder="اسم العميل الكامل">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="c_phone" class="form-control" placeholder="06xxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>العنوان (اختياري)</label>
+                    <input type="text" id="c_address" class="form-control" placeholder="المدينة، الحي...">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ghost btn-close-modal" data-modal="customer-modal">إلغاء</button>
+                <button type="button" class="btn-primary" id="btn-save-customer">
+                    <i class="ri-save-line"></i> حفظ العميل
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Detail Modal (View History) -->
+    <div class="modal-overlay" id="customer-detail-modal">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <h3>ملف العميل: <span id="cd-name" style="color:var(--c-accent-h)"></span></h3>
+                <button class="btn-icon btn-close-modal" data-modal="customer-detail-modal"><i
+                        class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body" style="padding:0">
+                <div
+                    style="display:flex; gap:16px; padding:20px; border-bottom:1px solid var(--c-border); background:var(--c-bg)">
+                    <div
+                        style="flex:1; background:var(--c-surface); padding:16px; border-radius:8px; border:1px solid var(--c-border)">
+                        <div class="text-muted" style="margin-bottom:8px">إجمالي قيمة الفواتير</div>
+                        <div style="font-size:24px; font-weight:800; color:var(--c-text); font-family:var(--font-mono)"
+                            id="cd-total-spent">0.00 د.م</div>
+                    </div>
+                    <div
+                        style="flex:1; background:var(--c-surface); padding:16px; border-radius:8px; border:1px solid var(--c-border)">
+                        <div class="text-muted" style="margin-bottom:8px">إجمالي فواتير العميل</div>
+                        <div style="font-size:24px; font-weight:800; color:var(--c-text); font-family:var(--font-mono)"
+                            id="cd-total-invoices">0 فاتورة</div>
+                    </div>
+                    <div
+                        style="flex:1; background:rgba(239, 68, 68, 0.05); padding:16px; border-radius:8px; border:1px solid rgba(239, 68, 68, 0.2)">
+                        <div class="text-muted" style="margin-bottom:8px; color:var(--c-red)">إجمالي الديون النشطة</div>
+                        <div style="font-size:24px; font-weight:800; color:var(--c-red); font-family:var(--font-mono)"
+                            id="cd-total-debt">0.00 د.م</div>
+                    </div>
+                </div>
+
+                <div style="padding:20px;">
+                    <h4 style="margin:0 0 16px 0; font-size:16px; font-weight:600">سجل الفواتير والمشتريات</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>رقم الفاتورة</th>
+                                    <th>تاريخ الفاتورة</th>
+                                    <th>طريقة الدفع</th>
+                                    <th>المبلغ الإجمالي</th>
+                                    <th>المدفوع</th>
+                                    <th>إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cd-invoice-list">
+                                <!-- Invoices go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="padding:0 20px 20px 20px;">
+                    <h4 style="margin:0 0 16px 0; font-size:16px; font-weight:600">سجل الديون</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>رقم الدين (فاتورة)</th>
+                                    <th>تاريخ الدين</th>
+                                    <th>المبلغ الكلي</th>
+                                    <th>المدفوع</th>
+                                    <th>المتبقي</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cd-debt-list">
+                                <!-- Debts go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ghost btn-close-modal" data-modal="customer-detail-modal">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sale Detail Modal -->
+    <div class="modal-overlay" id="sale-detail-modal">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <h3 id="sale-detail-title">تفاصيل الفاتورة</h3>
+                <button class="btn-icon btn-close-modal" data-modal="sale-detail-modal"><i
+                        class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body" id="sale-detail-body">
+                <p class="text-muted text-center">جاري التحميل...</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ghost btn-close-modal" data-modal="sale-detail-modal">إغلاق</button>
+                <button type="button" class="btn-primary" id="btn-reprint-receipt">
+                    <i class="ri-printer-line"></i> إعادة الطباعة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/app.js?v=2.6"></script>
+</body>
+
+</html>

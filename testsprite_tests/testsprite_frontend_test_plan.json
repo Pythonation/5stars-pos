@@ -1,0 +1,1185 @@
+[
+  {
+    "id": "TC001",
+    "title": "View product catalog shows product entries with key fields",
+    "description": "Verifies the Products tab loads a product list and displays common product fields such as name, stock, and retail price.",
+    "category": "Get Products (Product Catalog)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Products\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Product list\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Stock\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Retail Price\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify at least one \"Product row\" element is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Product catalog shows empty-state when no products are available",
+    "description": "Verifies the UI presents a clear empty-state message when the product list is empty.",
+    "category": "Get Products (Product Catalog)",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Products\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify one of the following is visible: text \"No products\" or text \"No results\" or text \"No items found\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Product row\" is not visible"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Search products with a normal keyword filters results",
+    "description": "Verifies searching in the product catalog filters the displayed product entries based on a typical keyword.",
+    "category": "Get Products (Product Catalog)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Search input\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Samsung\" into the \"Search\" input field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Search\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify at least one \"Product row\" element is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Samsung\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Search with no matches shows 'no results' state",
+    "description": "Verifies that a query with no matching products returns a user-friendly no-results display.",
+    "category": "Get Products (Product Catalog)",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "action",
+        "description": "Type \"zzzz-no-such-product-12345\" into the \"Search\" input field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Search\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify one of the following is visible: text \"No results\" or text \"No products\" or text \"No items found\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Product row\" is not visible"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Search with SQL injection payload does not leak data or show database errors",
+    "description": "Validates the UI remains safe and does not display unexpected data, SQL errors, or stack traces when given a common SQLi payload in search.",
+    "category": "Get Products (Product Catalog)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "action",
+        "description": "Type \"' OR 1=1 --\" into the \"Search\" input field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Search\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"SQL\" is not visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"syntax\" is not visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Warning\" is not visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Fatal error\" is not visible"
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Product list renders cost/profit fields if present (current behavior)",
+    "description": "Verifies cost and profit information is displayed when the UI includes these fields, reflecting current behavior mentioned in the feature description.",
+    "category": "Get Products (Product Catalog)",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Product list\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify one of the following is visible: text \"Cost\" or text \"Profit\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify at least one \"Product row\" element is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Guest checkout with cash payment and quantity update shows receipt",
+    "description": "Verifies a user can add an item to cart, change quantity, pay by cash, and see a completed receipt after processing payment.",
+    "category": "Cart & Checkout (POS)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Add to Cart\" on an item"
+      },
+      {
+        "type": "action",
+        "description": "Click the cart icon"
+      },
+      {
+        "type": "action",
+        "description": "Click the quantity input for the item in the cart"
+      },
+      {
+        "type": "action",
+        "description": "Type \"2\" into the quantity input"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Checkout\" button"
+      },
+      {
+        "type": "action",
+        "description": "Select \"Cash\" as the payment method"
+      },
+      {
+        "type": "action",
+        "description": "Type \"500\" into the \"Cash received\" field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Process Payment\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Receipt\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Cash checkout shows payment success confirmation",
+    "description": "Verifies the UI confirms a successful cash payment completion after processing.",
+    "category": "Cart & Checkout (POS)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Add to Cart\" on an item"
+      },
+      {
+        "type": "action",
+        "description": "Click the cart icon"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Checkout\" button"
+      },
+      {
+        "type": "action",
+        "description": "Select \"Cash\" as the payment method"
+      },
+      {
+        "type": "action",
+        "description": "Type \"1000\" into the \"Cash received\" field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Process Payment\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Payment successful\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Cash checkout blocks processing when cash received is empty",
+    "description": "Verifies validation prevents processing a cash payment if the cash received field is not provided.",
+    "category": "Cart & Checkout (POS)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Add to Cart\" on an item"
+      },
+      {
+        "type": "action",
+        "description": "Click the cart icon"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Checkout\" button"
+      },
+      {
+        "type": "action",
+        "description": "Select \"Cash\" as the payment method"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Process Payment\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Cash received\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Quantity update to zero removes item or shows empty cart state",
+    "description": "Verifies setting a cart item quantity to zero results in the item being removed or an empty cart state being shown.",
+    "category": "Cart & Checkout (POS)",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Add to Cart\" on an item"
+      },
+      {
+        "type": "action",
+        "description": "Click the cart icon"
+      },
+      {
+        "type": "action",
+        "description": "Click the quantity input for the item in the cart"
+      },
+      {
+        "type": "action",
+        "description": "Type \"0\" into the quantity input"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Cart is empty\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Limited-stock item can be added repeatedly and still proceeds to payment (known validation gap)",
+    "description": "Verifies the system allows adding a limited-stock item repeatedly and proceeds to process payment even if stock would be exceeded, reflecting the described missing validation behavior.",
+    "category": "Cart & Checkout (POS)",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Add to Cart\" on an item with limited stock"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Add to Cart\" on the same item again"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Add to Cart\" on the same item again"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Checkout\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Process Payment\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Receipt\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Checkout button is disabled or blocked when cart is empty",
+    "description": "Verifies the user cannot proceed to checkout when no items are in the cart.",
+    "category": "Cart & Checkout (POS)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the cart icon is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the cart icon"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Cart is empty\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Checkout\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Add items to cart\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Search products and verify filtered results list updates",
+    "description": "Verifies a user can open the products view, search by keyword, and see a filtered product list.",
+    "category": "Inventory Management (View, Search, Low-Stock Alerts)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Products\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click into the search input field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"TV\" into the search input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Search\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Filtered product list\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"TV\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Open a product from search results and verify details show stock and price",
+    "description": "Verifies selecting a product from the filtered list opens a details view showing stock level and price.",
+    "category": "Inventory Management (View, Search, Low-Stock Alerts)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Laptop\" into the search input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Search\" button"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first product in the results list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Product details\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Stock\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Price\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Search with empty input and verify the UI responds without breaking",
+    "description": "Verifies clicking Search with an empty query does not crash and shows a sensible list or message.",
+    "category": "Inventory Management (View, Search, Low-Stock Alerts)",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Search\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Product list\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Search input\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "SQL injection string in search does not expose unexpected data",
+    "description": "Verifies the product search input safely handles a SQL injection-like string without returning unexpected/system data.",
+    "category": "Inventory Management (View, Search, Low-Stock Alerts)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "action",
+        "description": "Click into the search input field"
+      },
+      {
+        "type": "action",
+        "description": "Type \"' OR 1=1 --\" into the search input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Search\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Product list\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"SQL\" is not visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"SELECT\" is not visible"
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "SQL injection string does not trigger application error page",
+    "description": "Verifies the UI does not display server/database error details after a SQLi-like search query.",
+    "category": "Inventory Management (View, Search, Low-Stock Alerts)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Products\" tab"
+      },
+      {
+        "type": "action",
+        "description": "Type \"admin'/*\" into the search input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Search\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Product list\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"error\" is not visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"stack\" is not visible"
+      }
+    ]
+  },
+  {
+    "id": "TC018",
+    "title": "Low-stock alert is visible on dashboard when applicable",
+    "description": "Verifies the dashboard surfaces a low-stock alert indicator when at least one item is below the threshold.",
+    "category": "Inventory Management (View, Search, Low-Stock Alerts)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Low-stock alert\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Low Stock\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Low-stock alert\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Low-stock items list\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Stock\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC019",
+    "title": "Open low-stock alert list and verify each item shows a stock quantity",
+    "description": "Verifies the low-stock list view shows item entries with a visible stock quantity to support restocking decisions.",
+    "category": "Inventory Management (View, Search, Low-Stock Alerts)",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Low-stock alert\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Low-stock items list\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first item in the low-stock items list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Product details\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Stock\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Price\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC020",
+    "title": "View sales history list and open a completed invoice to see sale details",
+    "description": "Verifies a user can open Sales History and view details (items and totals) for a selected invoice.",
+    "category": "Sales History & Returns",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Sales History\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Sales History\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first invoice in the sales list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Invoice\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Total\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Items list\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC021",
+    "title": "Process a full return from an invoice and verify the sale record shows it was returned",
+    "description": "Verifies a full return can be submitted and the sale record reflects the return update.",
+    "category": "Sales History & Returns",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Sales History\""
+      },
+      {
+        "type": "action",
+        "description": "Click on an invoice that shows it has return-eligible items"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Process Return\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Process Return\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Submit Return\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Return submitted\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Returned\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC022",
+    "title": "Process a partial return by selecting specific items and confirm the return is reflected in the invoice",
+    "description": "Verifies a user can return only selected items and the invoice details show adjusted/returned quantities.",
+    "category": "Sales History & Returns",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Sales History\""
+      },
+      {
+        "type": "action",
+        "description": "Click on an invoice with multiple line items"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Process Return\""
+      },
+      {
+        "type": "action",
+        "description": "Select one item line in the return item list"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Submit Return\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Return submitted\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Return\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC023",
+    "title": "Attempt return with quantity exceeding the originally sold quantity and verify validation error",
+    "description": "Verifies the UI blocks returns where the return quantity is greater than the sold quantity.",
+    "category": "Sales History & Returns",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Sales History\""
+      },
+      {
+        "type": "action",
+        "description": "Click on an invoice in the sales list"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Process Return\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"9999\" into the \"Return Quantity\" field for an item"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Submit Return\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"exceeds\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Return not submitted\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC024",
+    "title": "Attempt to submit a return without selecting items or providing an invoice reference",
+    "description": "Verifies required inputs are enforced before a return can be submitted.",
+    "category": "Sales History & Returns",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Sales History\""
+      },
+      {
+        "type": "action",
+        "description": "Click on an invoice in the sales list"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Process Return\""
+      },
+      {
+        "type": "action",
+        "description": "Click \"Submit Return\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"required\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Select\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC025",
+    "title": "Cancel out of the return flow and ensure no return is applied to the invoice",
+    "description": "Verifies exiting/canceling the return flow does not change the invoice state.",
+    "category": "Sales History & Returns",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Sales History\""
+      },
+      {
+        "type": "action",
+        "description": "Click on an invoice in the sales list"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Process Return\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Process Return\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Cancel\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Process Return\" is not visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Returned\" is not visible"
+      }
+    ]
+  },
+  {
+    "id": "TC026",
+    "title": "Search/view an invoice by entering an Invoice ID and confirm details load",
+    "description": "Verifies the user can input an invoice ID to view its sale details.",
+    "category": "Sales History & Returns",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Sales History\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"INV-1001\" into the \"Invoice ID\" field"
+      },
+      {
+        "type": "action",
+        "description": "Click \"View\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Invoice\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"INV-1001\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Items list\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC027",
+    "title": "Security negative: attempt to view an unrelated invoice by entering an arbitrary Invoice ID (IDOR check)",
+    "description": "Checks whether entering another cashier’s invoice ID improperly exposes sale details (should be blocked).",
+    "category": "Sales History & Returns",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Sales History\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"INV-OTHER-9999\" into the \"Invoice ID\" field"
+      },
+      {
+        "type": "action",
+        "description": "Click \"View\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Access denied\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Not authorized\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC028",
+    "title": "Create a new credit sale and confirm debt is recorded for the selected customer",
+    "description": "Verifies a credit sale can be created for a customer and appears in the Debts view under that customer.",
+    "category": "Debt Management (Credit Sales & Settlements)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Debts\" view"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Debts\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"New Credit Sale\""
+      },
+      {
+        "type": "action",
+        "description": "Select a customer from the customer selector"
+      },
+      {
+        "type": "action",
+        "description": "Click on an item to add it to the cart"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Save as Credit\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Credit\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC029",
+    "title": "Create a credit sale with initial payment and verify the debt record reflects it",
+    "description": "Verifies that entering an initial payment during credit sale creation reduces the outstanding amount in the resulting debt record.",
+    "category": "Debt Management (Credit Sales & Settlements)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Debts\" view"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"New Credit Sale\""
+      },
+      {
+        "type": "action",
+        "description": "Select a customer from the customer selector"
+      },
+      {
+        "type": "action",
+        "description": "Click on an item to add it to the cart"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Save as Credit\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"10\" into the \"Initial payment\" amount field"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Submit\""
+      }
+    ]
+  },
+  {
+    "id": "TC030",
+    "title": "Attempt to save a credit sale without selecting a customer",
+    "description": "Verifies the UI prevents saving a credit sale as credit when no customer is selected and shows a visible validation message.",
+    "category": "Debt Management (Credit Sales & Settlements)",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Debts\" view"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"New Credit Sale\""
+      },
+      {
+        "type": "action",
+        "description": "Click on an item to add it to the cart"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Save as Credit\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Customer\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"required\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC031",
+    "title": "Attempt to submit a credit sale with empty initial payment field (if shown)",
+    "description": "Verifies submitting the credit sale with an empty initial payment amount is handled gracefully (defaults to zero or shows validation).",
+    "category": "Debt Management (Credit Sales & Settlements)",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Debts\" view"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"New Credit Sale\""
+      },
+      {
+        "type": "action",
+        "description": "Select a customer from the customer selector"
+      },
+      {
+        "type": "action",
+        "description": "Click on an item to add it to the cart"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Save as Credit\""
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Submit\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Debt\" is visible"
+      }
+    ]
+  }
+]

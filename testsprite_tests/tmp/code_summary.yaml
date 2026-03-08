@@ -1,0 +1,40 @@
+version: "2"
+type: frontend
+tech_stack:
+  - html
+  - css
+  - javascript
+  - express
+routes:
+  - path: /
+    file: index.html
+    auth_required: false
+    description: Main application page
+features:
+  - name: User Login
+    description: Login with credentials
+    files:
+      - index.html
+      - js/app.js
+    entry_route: /
+    user_interactions:
+      - Fill username input field
+      - Fill password input field
+      - Click Login button to submit
+    api_calls:
+      - method: POST
+        endpoint: /backend/api.php?action=login
+    auth_required: false
+  - name: Get Products
+    description: Fetch and display products
+    files:
+      - index.html
+      - js/app.js
+    entry_route: /
+    user_interactions:
+      - Click products tab
+    api_calls:
+      - method: GET
+        endpoint: /backend/api.php?action=get_products
+    auth_required: true
+known_limitations: []

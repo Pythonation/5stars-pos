@@ -1,0 +1,67 @@
+# 5stars POS and Inventory System - Handover Document
+
+## 1. Project Overview
+**Name**: 5stars POS  
+**Description**: A highly advanced, beautiful (glassmorphism UI), and responsive Point of Sale (POS) and Inventory Management system built specifically for a school supplies store/library.  
+**Architecture**: Single Page Application (SPA) frontend with a stateless REST JSON API backend.  
+**Tech Stack**:
+- **Frontend**: Vanilla HTML5, CSS3 (with CSS Variables for easy theming), JavaScript (ES6+). No build tools (Webpack/Vite) required.
+- **Backend**: Native PHP 8.2+ 
+- **Database**: MySQL / MariaDB (via PDO)
+
+## 2. File Structure & Responsibilities
+
+### Frontend (`/`)
+- [index.html](file:///g:/My%20Drive/Workdir/POS%20for%20library/index.html): The single entry point for the entire application. It contains the DOM structures for the Sidebar, Header, POS View, Inventory View, Dashboard View, and Returns View. Views are hidden/shown dynamically without page reloads.
+- [css/style.css](file:///g:/My%20Drive/Workdir/POS%20for%20library/css/style.css): Contains all styling. Uses an advanced Glassmorphism design pattern with a mesh gradient background, modern typography (`Cairo` and `Tajawal` fonts), animations, and responsive media queries for mobile/tablet optimization.
+- [js/app.js](file:///g:/My%20Drive/Workdir/POS%20for%20library/js/app.js): The "brain" of the frontend. It handles:
+  - **State Management**: Holds products, cart data, and current views in memory.
+  - **Routing**: Switches active views smoothly.
+  - **API Calls**: Fetches data from and sends transactions to [api.php](file:///g:/My%20Drive/Workdir/POS%20for%20library/backend/api.php).
+  - **Cart Logic**: Calculates subtotals, discounts, and final amounts.
+  - **UX Features**: Implements an invisible global listener for physical barcode scanners, instantly matching keystrokes to products and adding them to the cart automatically.
+  - **Thermal Printing**: Generates a fast iframe with an 80mm-width receipt layout and triggers the browser print dialog automatically after checkout.
+
+### Backend (`/backend`)
+- `db.php`: Database connection initialization via PDO. Also sets required CORS headers.
+- `api.php`: The RESTful endpoint controller. Uses a simple `switch($action)` router to handle `get_products`, `save_product`, `checkout`, `get_stats`, etc. Returns strict JSON.
+- `setup.php`: A one-click installation script. When visited in the browser, it creates all required SQL tables `categories`, `products`, `sales`, `sale_items` and inserts default demo data.
+
+## 3. Deployment Instructions
+
+### Option A: Standard Web Hosting (cPanel)
+1. Upload all files via cPanel File Manager to `public_html` or an add-on domain directory.
+2. In cPanel, navigate to `MySQL Databases` and create a new database and user. Assign full privileges.
+3. Edit `backend/db.php`:
+   ```php
+   $host = 'localhost'; // Usually localhost
+   $dbname = 'your_cpanel_database_name'; 
+   $user = 'your_database_user'; 
+   $pass = 'your_database_password'; 
+   ```
+4. Visit `yourdomain.com/backend/setup.php` exactly once to initialize the tables.
+5. Visit `yourdomain.com/index.html` to start using the system.
+
+### Option B: Local Environment (DDEV via WSL)
+1. Ensure files are physically located inside the WSL filesystem (e.g., `~/5stars-pos`).
+2. Run `ddev config --project-name=5stars-pos --project-type=php --php-version=8.2 --docroot=.`
+3. Edit `backend/db.php` to match DDEV defaults:
+   ```php
+   $host = 'db';
+   $dbname = 'db'; 
+   $user = 'db'; 
+   $pass = 'db'; 
+   ```
+4. Run `ddev start`.
+5. Visit `https://5stars-pos.ddev.site/backend/setup.php` then `https://5stars-pos.ddev.site`.
+
+## 4. Key UX Features
+- **Ultra-Fast Scanning**: If a cashier uses a physical USB/Bluetooth scanner, there is no need to manually click into a "search box". The system listens to rapid keystrokes globally. Once a barcode is complete, it auto-adds to the cart.
+- **Glassmorphism Design**: High-end look that feels premium, differentiating it from typical clunky web POS systems.
+- **Haptic & Visual Feedback**: Uses subtle CSS animations (like cards scaling down on click) and browser Toast notifications instead of blocking Javascript `alert()` popups.
+- **Offline Resilience (Frontend)**: View switching and cart manipulation happen entirely on the client side, meaning zero server latency during the fastest parts of the checkout process.
+
+## 5. Potential Future Expansions
+- **Authentication System**: Securing `index.html` behind a login screen for Admin vs. Cashier roles.
+- **Real Returns Processing**: The UI for "Returns" is mapped out in HTML, but full implementation requires adding a `process_return` action in `api.php` that reverses sales logic.
+- **PWA (Progressive Web App)**: Adding a `manifest.json` and a Service Worker would allow the system to be installed directly on iPads and Windows PCs as a native-feeling app.

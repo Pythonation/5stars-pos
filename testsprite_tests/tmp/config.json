@@ -1,0 +1,20 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "loginUser": "admin",
+  "loginPassword": "admin",
+  "executionArgs": {
+    "projectName": "5stars-pos",
+    "projectPath": "c:\\Users\\med\\Downloads\\POS for library - Demo project\\5stars-pos",
+    "testIds": [],
+    "additionalInstruction": "",
+    "serverMode": "development",
+    "envs": {
+      "API_KEY": "sk-user-Kb30UjAyPgZt7SAFyKZHNzYB-CKAYzRDCoGp-yh5wSCfQD_7WTf0JUgF5TQx4n8vyjDgzdIY8jgvGdbR15hdIHlrDNgYYdD5BqAf59mTpYZ6Te4kvKdZlXpeqGCR2ymLynI"
+    }
+  },
+  "serverPort": 4076,
+  "proxy": "http://ce70b6f7-20b4-4830-886d-0fbb811baf06:FTkRuHp4dDDAEuGwO5wtCkihJdVEeKY9@tun.testsprite.com:8080"
+}
